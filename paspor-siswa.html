@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paspor Aksi Museum Sosial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-dark: #0f1a33;
+    --navy-light: #243460;
+    --gold: #c9a227;
+    --gold-light: #e8c94a;
+    --gold-pale: #f5e6b0;
+    --cream: #f7f0dc;
+    --cream-dark: #ede0c0;
+    --red-stamp: #b83232;
+    --blue-stamp: #1a5f8a;
+    --green-stamp: #2a7a45;
+    --orange-stamp: #c05e1a;
+    --purple-stamp: #6a2d8a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--navy-dark);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    min-height: 100vh;
+    background-image: 
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,162,39,0.03) 40px, rgba(201,162,39,0.03) 41px),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(201,162,39,0.03) 40px, rgba(201,162,39,0.03) 41px);
+  }
+
+  .page-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* COVER */
+  .cover-section {
+    background: var(--navy);
+    border: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 0 40px rgba(201,162,39,0.2);
+  }
+
+  .cover-section::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 1px solid rgba(201,162,39,0.3);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .cover-corner {
+    position: absolute;
+    width: 50px; height: 50px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.6;
+  }
+  .cover-corner.tl { top: 16px; left: 16px; border-width: 2px 0 0 2px; }
+  .cover-corner.tr { top: 16px; right: 16px; border-width: 2px 2px 0 0; }
+  .cover-corner.bl { bottom: 16px; left: 16px; border-width: 0 0 2px 2px; }
+  .cover-corner.br { bottom: 16px; right: 16px; border-width: 0 2px 2px 0; }
+
+  .passport-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .cover-stamp {
+    display: inline-block;
+    border: 2px solid var(--blue-stamp);
+    border-radius: 50%;
+    padding: 8px 14px;
+    color: var(--blue-stamp);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .tagline {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .cover-title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .cover-title-aksi {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  .cover-title-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .cover-banner {
+    background: var(--navy-light);
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    padding: 10px 24px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  .cover-banner p {
+    font-family: 'IM Fell English', serif;
+    font-size: 15px;
+    color: var(--gold-pale);
+    letter-spacing: 1px;
+  }
+
+  .cover-desc {
+    font-size: 13px;
+    color: var(--cream-dark);
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 16px auto;
+    font-style: italic;
+    opacity: 0.85;
+  }
+
+  .divider-gold {
+    border: none;
+    border-top: 1px solid var(--gold);
+    opacity: 0.4;
+    margin: 16px 0;
+  }
+
+  .cover-icons {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 20px;
+  }
+
+  .cover-icon-item {
+    text-align: center;
+  }
+
+  .cover-icon-circle {
+    width: 52px; height: 52px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 6px;
+    font-size: 22px;
+    color: var(--gold);
+  }
+
+  .cover-icon-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-pale);
+  }
+
+  /* SECTIONS */
+  .passport-section {
+    background: var(--cream);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .section-header {
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+  }
+
+  .section-header.navy-bg { background: var(--navy); }
+  .section-header.blue-bg { background: var(--blue-stamp); }
+  .section-header.green-bg { background: var(--green-stamp); }
+  .section-header.orange-bg { background: var(--orange-stamp); }
+  .section-header.purple-bg { background: var(--purple-stamp); }
+  .section-header.red-bg { background: var(--red-stamp); }
+
+  .stamp-num {
+    width: 44px; height: 44px;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .section-header-text {
+    flex: 1;
+  }
+
+  .section-header-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 2px;
+  }
+
+  .section-header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+
+  .section-badge {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 4px 10px;
+    color: rgba(255,255,255,0.8);
+    border-radius: 2px;
+  }
+
+  .section-body {
+    padding: 24px 28px;
+    background: var(--cream);
+  }
+
+  /* IDENTITY PAGE */
+  .identity-page {
+    background: var(--cream);
+  }
+
+  .identity-watermark {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .identity-watermark-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--navy);
+    opacity: 0.3;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .identity-page-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 6px;
+    opacity: 0.15;
+    text-transform: uppercase;
+  }
+
+  .passport-field {
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .field-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--navy);
+    opacity: 0.6;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .passport-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid rgba(26,39,68,0.3);
+    padding: 6px 0;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px;
+    color: var(--navy);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .passport-input:focus {
+    border-bottom-color: var(--gold);
+  }
+
+  .passport-input::placeholder {
+    color: rgba(26,39,68,0.25);
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  textarea.passport-input {
+    border: 1.5px solid rgba(26,39,68,0.2);
+    border-radius: 4px;
+    padding: 10px;
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  textarea.passport-input:focus {
+    border-color: var(--gold);
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .field-hint {
+    font-size: 11px;
+    color: rgba(26,39,68,0.5);
+    font-style: italic;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  /* RADIO / CHECKBOX */
+  .radio-group, .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .radio-item, .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border: 1.5px solid rgba(26,39,68,0.15);
+    border-radius: 4px;
+    transition: all 0.2s;
+    background: rgba(255,255,255,0.5);
+  }
+
+  .radio-item:hover, .check-item:hover {
+    border-color: var(--gold);
+    background: rgba(201,162,39,0.05);
+  }
+
+  .radio-item input, .check-item input {
+    accent-color: var(--navy);
+    width: 16px; height: 16px;
+    flex-shrink: 0;
+  }
+
+  .radio-item span, .check-item span {
+    font-size: 14px;
+    color: var(--navy);
+  }
+
+  /* SCALE */
+  .scale-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .scale-btn {
+    width: 52px; height: 52px;
+    border: 2px solid rgba(26,39,68,0.2);
+    border-radius: 50%;
+    background: transparent;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .scale-btn:hover {
+    border-color: var(--gold);
+    background: var(--gold-pale);
+  }
+
+  .scale-btn.selected {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--gold);
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: rgba(26,39,68,0.5);
+    font-style: italic;
+  }
+
+  /* SUBMIT */
+  .submit-section {
+    text-align: center;
+    padding: 32px;
+    background: var(--navy);
+    border-radius: 6px;
+    margin-bottom: 20px;
+    border: 2px solid var(--gold);
+    position: relative;
+  }
+
+  .submit-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .submit-sub {
+    font-size: 13px;
+    color: var(--gold-pale);
+    margin-bottom: 20px;
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+  .btn-submit {
+    background: var(--gold);
+    color: var(--navy-dark);
+    border: none;
+    padding: 14px 48px;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 12px rgba(201,162,39,0.3);
+  }
+
+  .btn-submit:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(201,162,39,0.4);
+  }
+
+  /* SUCCESS */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,16,32,0.92);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .success-overlay.active {
+    display: flex;
+  }
+
+  .success-card {
+    background: var(--cream);
+    border: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 440px;
+    width: 90%;
+    position: relative;
+  }
+
+  .success-stamp {
+    width: 100px; height: 100px;
+    border: 4px solid var(--green-stamp);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px;
+    margin: 0 auto 20px;
+    color: var(--green-stamp);
+    transform: rotate(-10deg);
+    border-style: double;
+  }
+
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+
+  .success-id {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--navy);
+    opacity: 0.5;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .success-msg {
+    font-size: 13px;
+    color: var(--navy);
+    opacity: 0.7;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .success-close {
+    margin-top: 24px;
+    background: var(--navy);
+    color: var(--gold);
+    border: none;
+    padding: 12px 32px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .success-close:hover {
+    background: var(--navy-light);
+  }
+
+  /* Question label */
+  .q-label {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+    display: block;
+    line-height: 1.5;
+  }
+
+  .q-num {
+    display: inline-flex;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    align-items: center; justify-content: center;
+    margin-right: 8px;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  .passport-field + .passport-field {
+    border-top: 1px dashed rgba(26,39,68,0.12);
+    padding-top: 20px;
+  }
+
+  /* Stamp decoration */
+  .stamp-deco {
+    display: inline-block;
+    border: 3px double var(--blue-stamp);
+    border-radius: 50%;
+    width: 90px; height: 90px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    position: absolute;
+    right: 24px;
+    top: -20px;
+    background: rgba(255,255,255,0.9);
+    transform: rotate(-12deg);
+  }
+
+  .stamp-inner-text {
+    font-size: 7px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.4;
+    color: var(--blue-stamp);
+    font-weight: 700;
+  }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    height: 4px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* Ticket stub at top */
+  .ticket-stub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--navy-light);
+    border-radius: 6px 6px 0 0;
+    padding: 10px 20px;
+    border-bottom: 2px dashed var(--gold);
+    margin-bottom: 0;
+  }
+
+  .ticket-left {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-pale);
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  .ticket-no {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  @media(max-width: 600px) {
+    .field-row { grid-template-columns: 1fr; }
+    .cover-title-main { font-size: 36px; }
+    .cover-title-aksi { font-size: 44px; }
+    .cover-title-sub { font-size: 28px; }
+    .section-body { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- COVER SECTION -->
+  <div class="cover-section">
+    <div class="cover-corner tl"></div>
+    <div class="cover-corner tr"></div>
+    <div class="cover-corner bl"></div>
+    <div class="cover-corner br"></div>
+
+    <div class="tagline">LEARN &bull; REFLECT &bull; CONNECT</div>
+
+    <div class="cover-stamp">&#9992; Social Interaction Passport to Understanding</div>
+
+    <div class="cover-title-main">PASPOR</div>
+    <div class="cover-title-aksi">AKSI</div>
+    <div class="cover-title-sub">MUSEUM SOSIAL</div>
+
+    <div class="cover-banner">
+      <p>Refleksi Pembelajaran Interaksi Sosial</p>
+    </div>
+
+    <hr class="divider-gold">
+
+    <p class="cover-desc">
+      Selamat datang di <em>Paspor Aksi Museum Sosial</em>. Paspor ini diisi setelah kamu menyelesaikan <strong>Museum Quest: Labirin Interaksi Sosial</strong>. Melalui paspor ini, kamu akan menuliskan pemahaman, pengalaman, dan aksi sosial yang dapat diterapkan dalam kehidupan sehari-hari.
+    </p>
+
+    <div class="cover-icons">
+      <div class="cover-icon-item">
+        <div class="cover-icon-circle">&#128219;</div>
+        <div class="cover-icon-label">Passport</div>
+      </div>
+      <div class="cover-icon-item">
+        <div class="cover-icon-circle">&#127981;</div>
+        <div class="cover-icon-label">Museum</div>
+      </div>
+      <div class="cover-icon-item">
+        <div class="cover-icon-circle">&#127381;</div>
+        <div class="cover-icon-label">Stempel</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px; font-size:10px; letter-spacing:2px; color:var(--gold); opacity:0.6; text-transform:uppercase;">No. 24055 &mdash; Museum Quest</div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+
+  <!-- BAGIAN 2: IDENTITAS -->
+  <div class="passport-section">
+    <div class="ticket-stub">
+      <span class="ticket-left">Dokumen Resmi &mdash; Museum Sosial</span>
+      <span class="ticket-no">HALAMAN IDENTITAS</span>
+    </div>
+    <div class="section-header navy-bg">
+      <div class="stamp-num">ID</div>
+      <div class="section-header-text">
+        <div class="section-header-label">Bagian 2</div>
+        <div class="section-header-title">Identitas Pengunjung Museum</div>
+      </div>
+      <div class="section-badge">IDENTITY PAGE</div>
+    </div>
+    <div class="section-body identity-page">
+      <div class="identity-watermark">
+        <span class="identity-watermark-text">Dokumen Resmi</span>
+        <span class="identity-page-label">IDENTITY PAGE</span>
+      </div>
+
+      <div class="field-row">
+        <div class="passport-field">
+          <span class="field-label">Surname / Nama Lengkap</span>
+          <input type="text" class="passport-input" id="namaLengkap" placeholder="Nama lengkapmu...">
+        </div>
+        <div class="passport-field">
+          <span class="field-label">Class / Kelas</span>
+          <input type="text" class="passport-input" id="kelas" placeholder="Contoh: X IPS 2">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="passport-field">
+          <span class="field-label">Nomor Absen</span>
+          <input type="text" class="passport-input" id="nomorAbsen" placeholder="Nomor absen...">
+        </div>
+        <div class="passport-field">
+          <span class="field-label">Date of Entry / Tanggal Pengisian</span>
+          <input type="date" class="passport-input" id="tanggalPengisian">
+        </div>
+      </div>
+
+      <div class="passport-field">
+        <span class="q-label">Saya telah menyelesaikan Museum Quest: Labirin Interaksi Sosial</span>
+        <div class="radio-group">
+          <label class="radio-item">
+            <input type="radio" name="questStatus" value="Sudah">
+            <span>&#10003; Sudah</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="questStatus" value="Belum">
+            <span>&#9711; Belum</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEMPEL 1: JEJAK PEMAHAMAN -->
+  <div class="passport-section">
+    <div class="section-header blue-bg" style="position:relative;">
+      <div class="stamp-num">&#9733;</div>
+      <div class="section-header-text">
+        <div class="section-header-label">Stempel 1 &mdash; Cap Biru</div>
+        <div class="section-header-title">Jejak Pemahaman</div>
+      </div>
+      <div class="section-badge">UNDERSTANDING</div>
+    </div>
+    <div class="section-body">
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">1</span>Sebutkan tiga konsep penting yang kamu pahami dari materi interaksi sosial.</span>
+        <textarea class="passport-input" id="q1" placeholder="Tuliskan tiga konsep penting di sini..."></textarea>
+        <div class="field-hint">Contoh konsep: kontak sosial, komunikasi, kerja sama, konflik, empati, imitasi.</div>
+      </div>
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">2</span>Pilih satu konsep yang paling kamu pahami, lalu jelaskan dengan bahasamu sendiri.</span>
+        <textarea class="passport-input" id="q2" placeholder="Jelaskan dengan kata-katamu sendiri..."></textarea>
+        <div class="field-hint">Contoh konsep: kontak sosial, komunikasi, kerja sama, konflik, empati, imitasi.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEMPEL 2: RUANG YANG PALING DIINGAT -->
+  <div class="passport-section">
+    <div class="section-header green-bg">
+      <div class="stamp-num">&#9733;</div>
+      <div class="section-header-text">
+        <div class="section-header-label">Stempel 2 &mdash; Cap Hijau</div>
+        <div class="section-header-title">Ruang yang Paling Diingat</div>
+      </div>
+      <div class="section-badge">MEMORY</div>
+    </div>
+    <div class="section-body">
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">3</span>Bagian perjalanan di labirin museum yang paling kamu ingat adalah bagian apa? Jelaskan alasannya.</span>
+        <textarea class="passport-input" id="q3" placeholder="Bagian labirin yang paling berkesan..."></textarea>
+      </div>
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">4</span>Menurutmu, apakah Museum Quest membantumu memahami materi interaksi sosial? Jelaskan alasannya.</span>
+        <textarea class="passport-input" id="q4" placeholder="Pendapatmu tentang Museum Quest..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEMPEL 3: HUBUNGKAN DENGAN KEHIDUPAN NYATA -->
+  <div class="passport-section">
+    <div class="section-header orange-bg">
+      <div class="stamp-num">&#9733;</div>
+      <div class="section-header-text">
+        <div class="section-header-label">Stempel 3 &mdash; Cap Oranye</div>
+        <div class="section-header-title">Hubungkan dengan Kehidupan Nyata</div>
+      </div>
+      <div class="section-badge">REAL LIFE</div>
+    </div>
+    <div class="section-body">
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">5</span>Ceritakan satu contoh interaksi sosial yang pernah kamu alami di sekolah, keluarga, masyarakat, atau media sosial.</span>
+        <textarea class="passport-input" id="q5" placeholder="Ceritakan pengalamanmu..."></textarea>
+      </div>
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">6</span>Interaksi sosial tersebut termasuk jenis apa?</span>
+        <div class="radio-group">
+          <label class="radio-item">
+            <input type="radio" name="jenisInteraksi" value="Individu dengan individu">
+            <span>Individu dengan individu</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="jenisInteraksi" value="Individu dengan kelompok">
+            <span>Individu dengan kelompok</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="jenisInteraksi" value="Kelompok dengan kelompok">
+            <span>Kelompok dengan kelompok</span>
+          </label>
+        </div>
+      </div>
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">7</span>Mengapa contoh tersebut termasuk interaksi sosial?</span>
+        <textarea class="passport-input" id="q7" placeholder="Jelaskan alasannya..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEMPEL 4: SIKAP SOSIAL -->
+  <div class="passport-section">
+    <div class="section-header purple-bg">
+      <div class="stamp-num">&#9733;</div>
+      <div class="section-header-text">
+        <div class="section-header-label">Stempel 4 &mdash; Cap Ungu</div>
+        <div class="section-header-title">Sikap Sosial</div>
+      </div>
+      <div class="section-badge">ATTITUDE</div>
+    </div>
+    <div class="section-body">
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">8</span>Jika terjadi salah paham dengan teman di kelas atau media sosial, tindakan apa yang akan kamu lakukan?</span>
+        <textarea class="passport-input" id="q8" placeholder="Tindakanmu jika terjadi salah paham..."></textarea>
+      </div>
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">9</span>Pilih sikap yang menurutmu penting dalam membangun interaksi sosial positif.</span>
+        <div class="check-group" id="sikapGroup">
+          <label class="check-item"><input type="checkbox" value="Mendengarkan pendapat orang lain"><span>Mendengarkan pendapat orang lain</span></label>
+          <label class="check-item"><input type="checkbox" value="Menggunakan bahasa yang sopan"><span>Menggunakan bahasa yang sopan</span></label>
+          <label class="check-item"><input type="checkbox" value="Melakukan klarifikasi"><span>Melakukan klarifikasi</span></label>
+          <label class="check-item"><input type="checkbox" value="Menghargai perbedaan"><span>Menghargai perbedaan</span></label>
+          <label class="check-item"><input type="checkbox" value="Meminta maaf jika salah"><span>Meminta maaf jika salah</span></label>
+          <label class="check-item"><input type="checkbox" value="Bekerja sama dengan adil"><span>Bekerja sama dengan adil</span></label>
+        </div>
+      </div>
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">10</span>Dari pilihan di atas, sikap mana yang paling ingin kamu biasakan? Jelaskan alasannya.</span>
+        <textarea class="passport-input" id="q10" placeholder="Sikap yang ingin kamu biasakan..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEMPEL 5: AKSI SOSIALKU -->
+  <div class="passport-section">
+    <div class="section-header red-bg">
+      <div class="stamp-num">&#9733;</div>
+      <div class="section-header-text">
+        <div class="section-header-label">Stempel 5 &mdash; Cap Merah</div>
+        <div class="section-header-title">Aksi Sosialku</div>
+      </div>
+      <div class="section-badge">ACTION</div>
+    </div>
+    <div class="section-body">
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">11</span>Tuliskan satu aksi sosial positif yang akan kamu lakukan setelah mempelajari interaksi sosial.</span>
+        <textarea class="passport-input" id="q11" placeholder="Aksi sosial positifmu..."></textarea>
+      </div>
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">12</span>Kapan kamu akan mencoba melakukan aksi sosial tersebut?</span>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" name="waktuAksi" value="Hari ini"><span>Hari ini</span></label>
+          <label class="radio-item"><input type="radio" name="waktuAksi" value="Minggu ini"><span>Minggu ini</span></label>
+          <label class="radio-item"><input type="radio" name="waktuAksi" value="Saat kerja kelompok"><span>Saat kerja kelompok</span></label>
+          <label class="radio-item"><input type="radio" name="waktuAksi" value="Saat terjadi masalah sosial"><span>Saat terjadi masalah sosial</span></label>
+          <label class="radio-item"><input type="radio" name="waktuAksi" value="Saat menggunakan media sosial"><span>Saat menggunakan media sosial</span></label>
+        </div>
+      </div>
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">13</span>Apa manfaat aksi sosial tersebut bagi hubunganmu dengan orang lain?</span>
+        <textarea class="passport-input" id="q13" placeholder="Manfaat aksi sosialmu..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEMPEL PENUTUP -->
+  <div class="passport-section">
+    <div class="section-header" style="background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);">
+      <div class="stamp-num" style="border-color:var(--gold); color:var(--gold);">&#10003;</div>
+      <div class="section-header-text">
+        <div class="section-header-label">Stempel Penutup</div>
+        <div class="section-header-title" style="color:var(--gold);">Keluar dari Museum &mdash; COMPLETED</div>
+      </div>
+      <div class="section-badge" style="border-color:var(--gold); color:var(--gold);">EXIT STAMP</div>
+    </div>
+    <div class="section-body">
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">14</span>Setelah belajar interaksi sosial, saya memahami bahwa hubungan sosial yang baik dapat dibangun melalui...</span>
+        <textarea class="passport-input" id="q14" placeholder="Lengkapi kalimat tersebut..."></textarea>
+      </div>
+      <div class="passport-field">
+        <span class="q-label"><span class="q-num">15</span>Seberapa paham kamu terhadap materi interaksi sosial setelah mengikuti Museum Quest?</span>
+        <div class="scale-group" id="scaleGroup">
+          <button type="button" class="scale-btn" data-val="1" onclick="selectScale(1)">1</button>
+          <button type="button" class="scale-btn" data-val="2" onclick="selectScale(2)">2</button>
+          <button type="button" class="scale-btn" data-val="3" onclick="selectScale(3)">3</button>
+          <button type="button" class="scale-btn" data-val="4" onclick="selectScale(4)">4</button>
+          <button type="button" class="scale-btn" data-val="5" onclick="selectScale(5)">5</button>
+        </div>
+        <div class="scale-labels">
+          <span>1 = Belum paham</span>
+          <span>5 = Sangat paham</span>
+        </div>
+        <input type="hidden" id="pemahamanSkala" value="">
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-section">
+    <p class="submit-title">&#127381; Kumpulkan Paspor</p>
+    <p class="submit-sub">Pastikan semua kolom telah diisi sebelum mengumpulkan.</p>
+    <button class="btn-submit" onclick="submitForm()">KUMPULKAN PASPOR &#8594;</button>
+    <div id="errorMsg" style="margin-top:16px; color:#f7a0a0; font-size:13px; font-style:italic; display:none;"></div>
+  </div>
+
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-stamp">&#10003;</div>
+    <div class="success-title">PASPOR TERKUMPUL!</div>
+    <div class="success-id" id="successId">No. —</div>
+    <p class="success-msg">Selamat! Paspormu telah berhasil dikumpulkan dan tersimpan. Guru akan dapat melihat dan menilai paspormu di dashboard guru.</p>
+    <p style="font-size:11px; margin-top:16px; letter-spacing:2px; color:rgba(26,39,68,0.5); text-transform:uppercase;">Interaksi Hari Ini &bull; Kesempatan Esok Hari</p>
+    <button class="success-close" onclick="closeSuccess()">TUTUP</button>
+  </div>
+</div>
+
+<script>
+let scaleVal = 0;
+
+function selectScale(v) {
+  scaleVal = v;
+  document.getElementById('pemahamanSkala').value = v;
+  document.querySelectorAll('.scale-btn').forEach(btn => {
+    btn.classList.toggle('selected', parseInt(btn.dataset.val) === v);
+  });
+  updateProgress();
+}
+
+function getRadio(name) {
+  const sel = document.querySelector(`input[name="${name}"]:checked`);
+  return sel ? sel.value : '';
+}
+
+function getChecks() {
+  const checked = [];
+  document.querySelectorAll('#sikapGroup input[type="checkbox"]:checked').forEach(cb => checked.push(cb.value));
+  return checked;
+}
+
+function updateProgress() {
+  const fields = ['namaLengkap','kelas','nomorAbsen','tanggalPengisian','q1','q2','q3','q4','q5','q7','q8','q10','q11','q13','q14'];
+  let filled = 0;
+  const total = fields.length + 3; // + 3 radios + scale
+  fields.forEach(id => { if(document.getElementById(id)?.value.trim()) filled++; });
+  if(getRadio('questStatus')) filled++;
+  if(getRadio('jenisInteraksi')) filled++;
+  if(getRadio('waktuAksi')) filled++;
+  if(scaleVal > 0) filled++;
+  const pct = Math.round((filled / total) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+document.querySelectorAll('.passport-input').forEach(el => el.addEventListener('input', updateProgress));
+document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.addEventListener('change', updateProgress));
+
+function submitForm() {
+  const nama = document.getElementById('namaLengkap').value.trim();
+  const kelas = document.getElementById('kelas').value.trim();
+  const noAbsen = document.getElementById('nomorAbsen').value.trim();
+  const tgl = document.getElementById('tanggalPengisian').value;
+  const quest = getRadio('questStatus');
+
+  const errEl = document.getElementById('errorMsg');
+
+  if(!nama || !kelas || !noAbsen || !tgl || !quest) {
+    errEl.textContent = '* Harap lengkapi bagian Identitas Pengunjung Museum terlebih dahulu.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  errEl.style.display = 'none';
+
+  const data = {
+    id: 'PSP-' + Date.now(),
+    timestamp: new Date().toISOString(),
+    nama, kelas, noAbsen, tgl, quest,
+    q1: document.getElementById('q1').value,
+    q2: document.getElementById('q2').value,
+    q3: document.getElementById('q3').value,
+    q4: document.getElementById('q4').value,
+    q5: document.getElementById('q5').value,
+    jenisInteraksi: getRadio('jenisInteraksi'),
+    q7: document.getElementById('q7').value,
+    q8: document.getElementById('q8').value,
+    sikapSosial: getChecks(),
+    q10: document.getElementById('q10').value,
+    q11: document.getElementById('q11').value,
+    waktuAksi: getRadio('waktuAksi'),
+    q13: document.getElementById('q13').value,
+    q14: document.getElementById('q14').value,
+    pemahamanSkala: scaleVal
+  };
+
+  // Save to localStorage
+  let all = [];
+  try { all = JSON.parse(localStorage.getItem('pasporData') || '[]'); } catch(e) {}
+  all.push(data);
+  localStorage.setItem('pasporData', JSON.stringify(all));
+
+  document.getElementById('successId').textContent = 'No. ' + data.id;
+  document.getElementById('successOverlay').classList.add('active');
+}
+
+function closeSuccess() {
+  document.getElementById('successOverlay').classList.remove('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Set today's date
+document.getElementById('tanggalPengisian').value = new Date().toISOString().split('T')[0];
+updateProgress();
+</script>
+</body>
+</html>
